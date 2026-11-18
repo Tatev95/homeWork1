@@ -1,25 +1,62 @@
 package homework.employee.model;
 
+import homework.employee.exception.InvalidSalaryException;
+
 import java.util.Objects;
 
 public class Employee {
     private String name;
     private String surname;
     private String employeeId;
+
     private int salary;
     private Company company;
     private String position;
 
+    private Department department;
+    private EmployeeStatus status;
+
+    public void setStatus(EmployeeStatus status) {
+        this.status = status;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
     public Employee() {
     }
 
-    public Employee(String name, String surname, String employeeId, int salary, Company company, String position) {
+    public Employee(String name, String surname, String employeeId, int salary, Company company, String position,
+                    EmployeeStatus status, Department department) throws InvalidSalaryException {
         this.name = name;
         this.surname = surname;
         this.employeeId = employeeId;
-        this.salary = salary;
+        setSalary(salary);
         this.company = company;
         this.position = position;
+        this.status = status;
+        this.department = department;
+    }
+
+    public Employee(String name, String surname, String employeeId, int salary, Company company, String position, Department department) throws InvalidSalaryException {
+        this.name = name;
+        this.surname = surname;
+        this.employeeId = employeeId;
+        setSalary(salary);
+        this.company = company;
+        this.position = position;
+        this.status = EmployeeStatus.ACTIVE;
+        this.department = department;
     }
 
 
@@ -51,8 +88,11 @@ public class Employee {
         return salary;
     }
 
-    public void setSalary(int salary) {
-        this.salary = salary;
+    public void setSalary(int salary) throws InvalidSalaryException {
+        if (salary <= 0 || salary > 10000000) {
+            throw new InvalidSalaryException("Salary will be only posive number and max Salary is 10.000.000");
+        } else this.salary = salary;
+
     }
 
     public Company getCompany() {
@@ -69,7 +109,6 @@ public class Employee {
 
     public void setPosition(String position) {
         this.position = position;
-
 
     }
 
@@ -94,6 +133,9 @@ public class Employee {
                 ", company='" + company + '\'' +
                 ", position='" + position + '\'' +
                 ", id='" + employeeId + '\'' +
+                ", Status='" + status + '\'' +
+                ", Department='" + department + '\'' +
+
                 '}';
 
     }

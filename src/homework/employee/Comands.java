@@ -20,6 +20,17 @@ public interface Comands {
     String FIND_EMPLOYEE_WITH_HIGHEST_SALARY = "15";
     String DELETE_COMPANY = "16";
 
+    String CHANGE_EMPLOYEE_STATUS = "17";
+    String SHOW_ALL_EMPLOYEES_IN_DEPARTMENT = "18";
+    String SEARCH_EMPLOYEE_BY_STATUS = "19";
+
+    String CHANGE_EMPLOYEE_SALARY = "20";
+
+    String PRINT_AVAILABLE_STATUSES = "21";
+    String PRINT_AVAILABLE_DEPARTMENTS = "22";
+
+    String SHOW_DEPARTMENT_DESCRIPTION = "23";
+
 
     static void printCommands() {
         System.out.println("Please input " + EXIT + " for EXIT");
@@ -43,6 +54,17 @@ public interface Comands {
         System.out.println("Please input" + CALCULATE_TOTAL_SALARY_BY_COMPANY + " TO Calculate Total Salary By Company");
         System.out.println("Please input" + FIND_EMPLOYEE_WITH_HIGHEST_SALARY + " To show Employee with Highest Salary");
         System.out.println("Please input" + DELETE_COMPANY + " For Delete Company");
+
+
+        System.out.println("Please input" + CHANGE_EMPLOYEE_STATUS + " To change Employee Status");
+        System.out.println("Please input" + SHOW_ALL_EMPLOYEES_IN_DEPARTMENT + " To Show All employees in the Department");
+        System.out.println("Please input" + SEARCH_EMPLOYEE_BY_STATUS + " To search All Employees with Status");
+
+        System.out.println("Please input" + CHANGE_EMPLOYEE_SALARY + " To change Employee Salary");
+
+        System.out.println("Please input" +  PRINT_AVAILABLE_STATUSES + " To Print Available Statuses");
+        System.out.println("Please input" +   PRINT_AVAILABLE_DEPARTMENTS + " To Print Available Departments");
+        System.out.println(SHOW_DEPARTMENT_DESCRIPTION + " To Show Department description");
 
     }
 

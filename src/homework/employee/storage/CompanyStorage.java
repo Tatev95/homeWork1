@@ -1,5 +1,6 @@
 package homework.employee.storage;
 
+import homework.employee.exception.CompanyNotFoundException;
 import homework.employee.model.Company;
 import homework.employee.model.Employee;
 
@@ -35,13 +36,13 @@ public class CompanyStorage {
     }
 
 
-    public Company getCompanyById(String companyId) {
+    public Company getCompanyById(String companyId) throws CompanyNotFoundException {
         for (int i = 0; i < size; i++) {
             if (array[i].getCompanyId().equalsIgnoreCase(companyId)) {
                 return array[i];
             }
         }
-        return null;
+        throw new CompanyNotFoundException("There is No company with " + companyId);
     }
 
 
@@ -78,7 +79,7 @@ public class CompanyStorage {
         System.out.println();
     }
 
-    public void searchById(String id) {
+    public void searchById(String id) throws CompanyNotFoundException {
         boolean isFoundCompany = false;
         for (int i = 0; i < size; i++) {
             if (array[i].getCompanyId().equalsIgnoreCase(id)) {
@@ -87,7 +88,7 @@ public class CompanyStorage {
             }
         }
         if (!isFoundCompany) {
-            System.out.println("Company with ID" + id + " not found");
+            throw new CompanyNotFoundException("Company with ID" + id + " not found");
         }
     }
 }

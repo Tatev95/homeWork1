@@ -1,7 +1,12 @@
 package homework.employee.storage;
 
+import homework.employee.exception.DuplicateEmployeeException;
+import homework.employee.exception.EmployeeAlreadyFiredException;
+import homework.employee.exception.EmployeeNotFoundException;
 import homework.employee.model.Company;
+import homework.employee.model.Department;
 import homework.employee.model.Employee;
+import homework.employee.model.EmployeeStatus;
 
 public class EmployeeStorage {
 
@@ -9,7 +14,7 @@ public class EmployeeStorage {
     private int size = 0;
 
 
-    public void add(Employee emp) {
+    public void add(Employee emp) throws DuplicateEmployeeException {
         boolean isFoundEmployee = false;
         for (int i = 0; i < size; i++) {
             if (array[i].getEmployeeId().equalsIgnoreCase(emp.getEmployeeId())) {
@@ -22,7 +27,8 @@ public class EmployeeStorage {
             }
             array[size++] = emp;
             System.out.println("Employee added!!!");
-        } else System.out.println("Տվյալ id- ով աշխատակից կա արդեն");
+        } else throw new DuplicateEmployeeException("Already exists Employee with id");
+
 
     }
 
@@ -60,7 +66,7 @@ public class EmployeeStorage {
     }
 
 
-    public void searchById(String id) {
+    public void searchById(String id) throws EmployeeNotFoundException {
         boolean isFoundEmployee = false;
         for (int i = 0; i < size; i++) {
             if (array[i].getEmployeeId().equalsIgnoreCase(id)) {
@@ -69,7 +75,7 @@ public class EmployeeStorage {
             }
         }
         if (!isFoundEmployee) {
-            System.out.println("Employee with ID" + id + " not found");
+            throw new EmployeeNotFoundException("Employee with ID + id + not found");
         }
     }
 
@@ -114,14 +120,14 @@ public class EmployeeStorage {
         }
     }
 
-    public Employee getEmployeeById(String id) {
+    public Employee getEmployeeById(String id) throws EmployeeNotFoundException {
 
         for (int i = 0; i < size; i++) {
             if (array[i].getEmployeeId().equalsIgnoreCase(id)) {
                 return array[i];
             }
         }
-        return null;
+        throw new EmployeeNotFoundException("There is not employee with " + id);
     }
 
 
@@ -150,6 +156,21 @@ public class EmployeeStorage {
         }
     }
 
+    public void changeEmployeeSalary(String employeeId, int Salary) {
+        boolean isFoundEmployee = false;
+        for (int i = 0; i < size; i++) {
+            if (array[i].getEmployeeId().equalsIgnoreCase(employeeId)) {
+                System.out.println(array[i] + " ");
+                array[i].setSalary(Salary);
+                isFoundEmployee = true;
+                System.out.println("Employee's Salary changed successfully");
+            }
+        }
+        if (!isFoundEmployee) {
+            System.out.println("Employee not found");
+        }
+    }
+
 
     public void calculateTotalSalary(String id) {
         int totalSalary = 0;
@@ -160,6 +181,20 @@ public class EmployeeStorage {
         }
         System.out.println("total salary" + totalSalary);
 
+    }
+
+    public void gelAllEmployeesInDepartment(Department department) {
+        boolean isFound = false;
+        for (int i = 0; i < size; i++) {
+            if (array[i].getDepartment() == department) {
+                System.out.println(array[i]);
+                isFound = true;
+            }
+        }
+        if (!isFound) {
+            System.out.println("There is no employees in this Department");
+
+        }
     }
 
     public void searchEmployeesByCompanyId(String companyId) {
@@ -188,6 +223,55 @@ public class EmployeeStorage {
         if (!isFoundEmployee) {
             System.out.println("No employees found for company " + minSalary);
         }
+    }
+
+    public void searchEmpoyeesByStatus(EmployeeStatus status) throws EmployeeNotFoundException {
+        boolean isFoundEmployee = false;
+        for (int i = 0; i < size; i++) {
+            if (array[i].getStatus() == status) {
+                System.out.println(array[i] + " ");
+                isFoundEmployee = true;
+            }
+        }
+        if (!isFoundEmployee) {
+            throw new EmployeeNotFoundException("there is no employee with status " + status);
+        }
+    }
+
+
+    public void searchEmpoyeesByDepartment(Department department) throws EmployeeNotFoundException {
+        boolean isFoundEmployee = false;
+        for (int i = 0; i < size; i++) {
+            if (array[i].getDepartment() == department) {
+                System.out.println(array[i] + " ");
+                isFoundEmployee = true;
+            }
+        }
+        if (!isFoundEmployee) {
+            throw new EmployeeNotFoundException("there is no employee with department " + department);
+        }
+    }
+
+    public void searchEmployeeStatusById(String id, EmployeeStatus status) throws EmployeeAlreadyFiredException {
+        boolean isFoundEmployee = false;
+
+        for (int i = 0; i < size; i++) {
+            if (array[i].getEmployeeId().equalsIgnoreCase(id)) {
+
+                isFoundEmployee = true;
+                if (array[i].getStatus() == EmployeeStatus.FIRED && status == EmployeeStatus.FIRED) {
+                    throw new EmployeeAlreadyFiredException("Error: Employee" + array[i].getEmployeeId() + " is already fired.");
+                }
+                array[i].setStatus(status);
+                System.out.println("Employee's status has changed successfully");
+                break;
+
+            }
+        }
+        if (!isFoundEmployee) {
+            System.out.println("No employees found with id " + id);
+        }
+
     }
 
 }
