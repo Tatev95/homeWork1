@@ -1,7 +1,6 @@
 File Analysis Report
 
 Total words: 17
-Total characters: 129
 Total lines: 3
 Longest word: programmingprogrammingprogrammingl
 Longest line: Java is powerful.; Java is aa.javascript programmingprogrammingprogrammingl
